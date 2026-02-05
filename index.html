@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>animagent - Retro Animation Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: linear-gradient(135deg, #ff99cc 0%, #99ccff 50%, #99ff99 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #333;
+    }
+
+    /* Tiled star pattern overlay - classic Geocities */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath fill='%23fff' opacity='0.15' d='M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .container {
+      background: #fff;
+      border: 4px solid #ff69b4;
+      border-radius: 8px;
+      padding: 24px 32px;
+      box-shadow: 
+        4px 4px 0 #ff1493,
+        8px 8px 0 #ff69b4,
+        12px 12px 0 #ffb6c1,
+        inset 0 0 0 2px #fff;
+      max-width: 90%;
+      position: relative;
+      z-index: 1;
+      min-height: 400px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      color: #ff1493;
+      text-shadow: 2px 2px 0 #ffff00, -1px -1px 0 #000;
+      letter-spacing: 2px;
+      animation: rainbow 3s linear infinite;
+    }
+
+    @keyframes rainbow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .blink {
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .marquee-wrap {
+      background: linear-gradient(90deg, #ffff00, #00ff00, #00ffff, #ff00ff, #ffff00);
+      padding: 8px 0;
+      margin: 16px 0;
+      border: 3px dashed #333;
+      overflow: hidden;
+    }
+
+    .marquee {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 8s linear infinite;
+      white-space: nowrap;
+      font-weight: bold;
+      color: #000;
+      text-shadow: 0 0 4px #fff;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .tagline {
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 1rem);
+      color: #333;
+      margin: 12px 0;
+      font-weight: 700;
+    }
+
+    .sparkle {
+      display: inline-block;
+      animation: sparkle 0.5s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(180deg, #ff69b4, #ff1493);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid #333;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      box-shadow: 3px 3px 0 #333;
+      transition: all 0.1s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #333;
+    }
+
+    .btn.green {
+      background: linear-gradient(180deg, #00ff00, #00cc00);
+    }
+
+    .btn.blue {
+      background: linear-gradient(180deg, #00bfff, #0066ff);
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .counter {
+      display: inline-block;
+      background: #000;
+      color: #0f0;
+      font-family: monospace;
+      padding: 4px 8px;
+      border: 2px solid #0f0;
+      margin-left: 8px;
+    }
+
+    .gif-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #ffff00;
+      border: 2px solid #ff0000;
+      font-size: 0.7rem;
+      margin: 8px 4px;
+      animation: wobble 2s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .best-viewed {
+      font-size: 0.65rem;
+      color: #999;
+      margin-top: 8px;
+    }
+
+    /* Popup overlay - appears within/over the box */
+    .popup-overlay {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 192, 203, 0.95);
+      border-radius: 4px;
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+    }
+
+    .popup-content {
+      background: #fff;
+      border: 4px solid #333;
+      padding: 24px;
+      max-width: 320px;
+      position: relative;
+      box-shadow: 6px 6px 0 #333;
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: #ff0000;
+      color: white;
+      border: 2px solid #333;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 8px;
+      font-weight: bold;
+    }
+
+    .popup-close:hover {
+      background: #cc0000;
+    }
+
+    /* Enter Site popup - spinning construction */
+    .popup-enter .popup-content {
+      animation: popBounce 0.5s ease-out;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .construction-icon {
+      font-size: 3rem;
+      text-align: center;
+      animation: spin 2s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .construction-text {
+      font-size: 1rem;
+      text-align: center;
+      animation: blink-slow 1.5s step-end infinite;
+    }
+
+    @keyframes blink-slow {
+      50% { opacity: 0.5; }
+    }
+
+    /* Animations popup - bouncing shapes */
+    .popup-animations .popup-content {
+      animation: popShake 0.4s ease-out;
+    }
+
+    @keyframes popShake {
+      0% { transform: translateX(-10px); }
+      25% { transform: translateX(10px); }
+      50% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .bouncing-shapes {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px 0;
+    }
+
+    .shape {
+      width: 30px;
+      height: 30px;
+      background: #ff69b4;
+      border: 2px solid #333;
+      animation: bounce 0.6s ease-in-out infinite;
+    }
+
+    .shape:nth-child(1) { animation-delay: 0s; background: #ff69b4; }
+    .shape:nth-child(2) { animation-delay: 0.1s; background: #00ff00; border-radius: 50%; }
+    .shape:nth-child(3) { animation-delay: 0.2s; background: #00bfff; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+    .shape:nth-child(4) { animation-delay: 0.3s; background: #ffff00; transform: rotate(45deg); }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.2); }
+    }
+
+    .shape.triangle { clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+    .shape.diamond { transform: rotate(45deg); animation: bounceDiamond 0.6s ease-in-out infinite; animation-delay: 0.3s; }
+    @keyframes bounceDiamond {
+      0%, 100% { transform: translateY(0) rotate(45deg); }
+      50% { transform: translateY(-15px) rotate(45deg) scale(1.2); }
+    }
+
+    /* Guestbook popup - typewriter wave */
+    .popup-guestbook .popup-content {
+      animation: popExpand 0.6s ease-out;
+    }
+
+    @keyframes popExpand {
+      0% { transform: scaleY(0); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .guestbook-form input {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+      border: 2px solid #333;
+      font-family: 'Comic Neue', cursive;
+    }
+
+    .guestbook-form label {
+      font-size: 0.9rem;
+    }
+
+    .typewriter {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #333;
+      animation: typing 2s steps(20), blink-caret 0.5s step-end infinite;
+      width: 0;
+      animation-fill-mode: forwards;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes typing {
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>★ ANIMAGENT ★</h1>
+      <p class="tagline"><span class="sparkle">✦</span> Your #1 source for retro animation since 2002 <span class="blink">_</span></p>
+    </div>
+
+    <div class="marquee-wrap">
+      <span class="marquee">🎬 WELCOME TO ANIMAGENT! 🎬 • • • Animation • Fun • Memories • • • BEST VIEWED IN 800x600 • • •</span>
+    </div>
+
+    <p class="tagline">
+      <span class="gif-badge">ANIMATED GIFS</span>
+      <span class="gif-badge">FLASH</span>
+      <span class="gif-badge">NEW!</span>
+    </p>
+
+    <div class="links">
+      <button type="button" class="btn" data-popup="enter">Enter Site</button>
+      <button type="button" class="btn green" data-popup="animations">Animations</button>
+      <button type="button" class="btn blue" data-popup="guestbook">Guestbook</button>
+    </div>
+
+    <!-- Popups -->
+    <div class="popup-overlay popup-enter" id="popup-enter">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup('enter')">✕</button>
+        <div class="construction-icon">🚧</div>
+        <p class="construction-text">UNDER CONSTRUCTION<br>Come back soon!</p>
+        <p style="text-align:center;font-size:0.8rem;margin-top:8px;">Site opening 2003...</p>
+      </div>
+    </div>
+
+    <div class="popup-overlay popup-animations" id="popup-animations">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup('animations')">✕</button>
+        <p style="text-align:center;margin-bottom:8px;"><strong>★ ANIMATION GALLERY ★</strong></p>
+        <div class="bouncing-shapes">
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape triangle"></div>
+          <div class="shape diamond"></div>
+        </div>
+        <p style="text-align:center;font-size:0.8rem;">Loading awesome animations...</p>
+      </div>
+    </div>
+
+    <div class="popup-overlay popup-guestbook" id="popup-guestbook">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup('guestbook')">✕</button>
+        <p class="typewriter">Sign our guestbook!</p>
+        <form class="guestbook-form" onsubmit="return false;">
+          <label>Name:</label>
+          <input type="text" placeholder="Your name">
+          <label>Message:</label>
+          <input type="text" placeholder="Leave a note!">
+          <button type="button" class="btn" style="margin-top:12px;cursor:pointer;">Sign!</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2002 animagent • Hits: <span class="counter">00042</span></p>
+      <p class="best-viewed">Best viewed with Netscape Navigator 4.0 or Internet Explorer 5.5 • 800x600 resolution</p>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-popup]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const popupId = this.getAttribute('data-popup');
+        document.querySelectorAll('.popup-overlay').forEach(p => p.classList.remove('active'));
+        document.getElementById('popup-' + popupId).classList.add('active');
+      });
+    });
+
+    function closePopup(id) {
+      document.getElementById('popup-' + id).classList.remove('active');
+    }
+
+    document.querySelectorAll('.popup-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
